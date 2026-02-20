@@ -1,0 +1,95 @@
+/* Modern Blog Design with Beautiful Backgrounds */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #27ae60;
+    --accent-color: #e74c3c;
+    --text-color: #34495e;
+    --light-bg: #ecf0f1;
+    --white: #ffffff;
+    --shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* ========== লোকাল ইমেজ দিয়ে Background ========== */
+/* পুরো body এর জন্য background pattern */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    
+    /* লোকাল ইমেজ ব্যাকগ্রাউন্ড */
+    background-image: url('../images/pattern.png');
+    background-repeat: repeat;
+    background-color: #f0f0f0; /* fallback color */
+    
+    min-height: 100vh;
+}
+
+/* হেডারের জন্য ব্যাকগ্রাউন্ড ইমেজ */
+header {
+    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../images/header-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    padding: 2rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+/* সাইডবারের জন্য ব্যাকগ্রাউন্ড */
+.sidebar {
+    background-image: url('../images/about-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.9);
+    border-radius: 15px;
+    z-index: 1;
+}
+
+/* sidebar এর কন্টেন্ট যাতে background এর উপরে থাকে */
+.sidebar > * {
+    position: relative;
+    z-index: 2;
+}
+
+
+
+/* Header Animation */
+header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 10%, transparent 10%);
+    background-size: 50px 50px;
+    animation: moveDots 30s linear infinite;
+}
+
+/* Post Cards */
+.post-card {
+    margin-bottom: 3rem;
+    border-bottom: 2px solid var(--light-bg);
+    padding-bottom: 2rem;
+    transition: transform 0.3s ease;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    backdrop-filter: blur(5px);
+}
